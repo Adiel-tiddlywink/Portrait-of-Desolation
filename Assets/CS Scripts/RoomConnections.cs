@@ -20,11 +20,15 @@ public class RoomConnections : MonoBehaviour
 
     void UseDoor()
     {
-        // Move the player to the other door first.
+        // Put the player at the other door.
         GameObject player = GameObject.FindWithTag("Player");
         player.transform.position = exitPoint.position;
 
-        // Swap which room is on.
+        // "!" means "the opposite" (true becomes false, false becomes true).
+        // If Room_01 is on (true): Room_01 is set to the opposite (off),
+        // and Room_02 is set to the same value (on).
+        // If Room_01 is off (false), it flips the other way.
+        // So exactly one room is on at a time.
         bool isRoom1Active = Room_01.activeSelf;
         Room_01.SetActive(!isRoom1Active);
         Room_02.SetActive(isRoom1Active);
