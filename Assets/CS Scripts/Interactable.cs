@@ -2,7 +2,10 @@ using UnityEngine;
 
 public class Interactable : MonoBehaviour
 {
+    // An object that gets turned on when you interact.
     public GameObject capsule;
+
+    // Another object that gets turned on when you interact.
     public GameObject player;
 
     // True only while the player is inside the trigger.
@@ -23,12 +26,14 @@ public class Interactable : MonoBehaviour
     }
 
     // The 2D versions are needed in a 2D game.
-    // Collider means the object is colliding with another object.
+    // "other" is whatever just entered the trigger area.
     void OnTriggerEnter2D(Collider2D other)
     {
+        // Only the player counts.
         if (other.CompareTag("Player")) isPlayerInRange = true;
     }
 
+    // Runs when something leaves the trigger area.
     void OnTriggerExit2D(Collider2D other)
     {
         if (other.CompareTag("Player")) isPlayerInRange = false;

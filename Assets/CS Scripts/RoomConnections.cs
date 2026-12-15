@@ -2,6 +2,7 @@ using UnityEngine;
 
 public class RoomConnections : MonoBehaviour
 {
+    // The two rooms in the scene. Drag the room objects in, not the doors.
     public GameObject Room_01;
     public GameObject Room_02;
 
@@ -13,7 +14,7 @@ public class RoomConnections : MonoBehaviour
 
     void Update()
     {
-        // Press E at the door to switch rooms.
+        // Press E, S, or Down at the door to switch rooms.
         if (isPlayerInRange && (Input.GetKeyDown(KeyCode.E) || Input.GetKeyDown(KeyCode.S) || Input.GetKeyDown(KeyCode.DownArrow))) UseDoor();
     }
 
@@ -35,11 +36,13 @@ public class RoomConnections : MonoBehaviour
         isPlayerInRange = false;
     }
 
+    // The player walked into the door's trigger area.
     void OnTriggerEnter2D(Collider2D other)
     {
         if (other.CompareTag("Player")) isPlayerInRange = true;
     }
 
+    // The player walked away from the door.
     void OnTriggerExit2D(Collider2D other)
     {
         if (other.CompareTag("Player")) isPlayerInRange = false;

@@ -185,8 +185,8 @@ Transform:
   m_GameObject: {fileID: 156428598}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 5.79878, y: -0.27677998, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalPosition: {x: 5.7611, y: -0.22030002, z: 0}
+  m_LocalScale: {x: 1.0753, y: 1.0565, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 775834780}
@@ -200,7 +200,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 156428598}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 1ae6d67c7ddba121ca24c6bfa8d3617d, type: 3}
+  m_Script: {fileID: 11500000, guid: 7e7a11267943ab7de9ab088ba6c02290, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::RoomConnection
   Room_01: {fileID: 1184898080}
@@ -1095,7 +1095,7 @@ Camera:
   serializedVersion: 2
   m_ClearFlags: 1
   m_BackGroundColor: {r: 0.19215687, g: 0.3019608, b: 0.4745098, a: 0}
-  m_projectionMatrixMode: 2
+  m_projectionMatrixMode: 1
   m_GateFitMode: 2
   m_FOVAxisMode: 0
   m_Iso: 200
@@ -1118,7 +1118,7 @@ Camera:
   near clip plane: 0.3
   far clip plane: 1000
   field of view: 34
-  orthographic: 0
+  orthographic: 1
   orthographic size: 5
   m_Depth: -1
   m_CullingMask:
@@ -1159,10 +1159,10 @@ MonoBehaviour:
   m_GameObject: {fileID: 519420028}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: cddd78e148fa4b50ba4c0b1d9926eac3, type: 3}
+  m_Script: {fileID: 11500000, guid: b9b21d94adb5c2e749ef5d5085bc006a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CameraFollow
-  offset: {x: 0, y: 0, z: -20}
+  offset: {x: -1, y: 0, z: -10}
   smoothTime: 0.25
   target: {fileID: 2112681545}
 --- !u!1 &551803692
@@ -2009,8 +2009,8 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 173857664}
-  - {fileID: 156428599}
   - {fileID: 1770382221}
+  - {fileID: 156428599}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &874845582
@@ -2929,7 +2929,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 1920625643}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 1ae6d67c7ddba121ca24c6bfa8d3617d, type: 3}
+  m_Script: {fileID: 11500000, guid: 7e7a11267943ab7de9ab088ba6c02290, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::RoomConnection
   Room_01: {fileID: 1184898080}
@@ -3251,11 +3251,11 @@ MonoBehaviour:
   m_GameObject: {fileID: 2112681542}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: cbb0c1ee3b6dfb996a5c452fd367eb88, type: 3}
+  m_Script: {fileID: 11500000, guid: 8e9340af3b913dd2fb93c9e86520109b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
-  speed: 8
-  jumpForce: 12
+  speed: 9
+  jumpForce: 14
 --- !u!1 &2123279135
 GameObject:
   m_ObjectHideFlags: 0
