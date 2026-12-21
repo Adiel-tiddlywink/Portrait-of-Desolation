@@ -18,7 +18,7 @@ public class DialogueManager : MonoBehaviour
     // The text that shows the line.
     public TMP_Text textBox;
 
-    // The default blip (your mc's voice). Pick event:/Dialogue/Blip in the Inspector.
+    // The default blip (Amelia's voice). Pick event:/Dialogue/Blip in the Inspector.
     public EventReference blipSound;
 
     // Seconds between letters. 0.04 means 1 / 0.04 = 25 letters per second.
@@ -50,7 +50,7 @@ public class DialogueManager : MonoBehaviour
         DontDestroyOnLoad(gameObject);
     }
 
-    // Normal version. Uses the default blip (your mc's voice).
+    // Normal version. Uses the default blip (Amelia's voice).
     // "params" lets you write Say("one line") or Say("line 1", "line 2", "line 3").
     public void Say(params string[] newLines)
     {
