@@ -1,5 +1,11 @@
 {
   "dependencies": {
+    "com.fmod.fmod-for-unity.v204": {
+      "version": "file:/home/AdielT/Downloads/fmodstudio20401/package",
+      "depth": 0,
+      "source": "local",
+      "dependencies": {}
+    },
     "com.unity.2d.animation": {
       "version": "16.0.1",
       "depth": 0,

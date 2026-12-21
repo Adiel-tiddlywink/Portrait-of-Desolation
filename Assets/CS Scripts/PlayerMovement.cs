@@ -18,6 +18,16 @@ public class PlayerMovement : MonoBehaviour
 
     void Update()
     {
+        // While someone is talking, stop walking but let gravity keep working.
+        // Setting x to 0 stops sideways movement. Keeping the current y speed
+        // means the player still falls if they are in the air.
+        // "return" ends Update here, so the movement code below is skipped.
+        if (DialogueManager.IsTalking)
+        {
+            rb.linearVelocity = new Vector2(0, rb.linearVelocity.y);
+            return;
+        }
+
         // Pick a target speed. Right is positive, left is negative.
         float moveX = 0f;
         if (Input.GetKey(KeyCode.RightArrow) || Input.GetKey(KeyCode.D)) moveX = speed;
