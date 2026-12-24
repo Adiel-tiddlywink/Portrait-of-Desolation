@@ -12,12 +12,27 @@ public class PlayerMovement : MonoBehaviour
     public float jumpForce = 14f;
 
     Rigidbody2D rb;
+    PlayerHealth playerHealth;
     bool grounded;
 
-    void Awake() => rb = GetComponent<Rigidbody2D>();
+    void Awake()
+    {
+        rb = GetComponent<Rigidbody2D>();
+        playerHealth = GetComponent<PlayerHealth>();
+    }
 
     void Update()
     {
+        // While the pause menu is open, ignore movement and jump inputs.
+        if (PauseMenu.GameIsPaused) return;
+
+        // While dead, keep the player completely still until respawning.
+        if (playerHealth != null && playerHealth.IsDead)
+        {
+            rb.linearVelocity = Vector2.zero;
+            return;
+        }
+
         // While someone is talking, stop walking but let gravity keep working.
         // Setting x to 0 stops sideways movement. Keeping the current y speed
         // means the player still falls if they are in the air.
@@ -25,6 +40,13 @@ public class PlayerMovement : MonoBehaviour
         if (DialogueManager.IsTalking)
         {
             rb.linearVelocity = new Vector2(0, rb.linearVelocity.y);
+            return;
+        }
+
+        // While knocked back, let the knockback velocity play out without player input overwriting it.
+        if (playerHealth != null && playerHealth.IsKnockedBack)
+        {
+            rb.gravityScale = rb.linearVelocity.y < 0 ? 5f : 3f;
             return;
         }
 
