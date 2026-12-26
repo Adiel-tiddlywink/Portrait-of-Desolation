@@ -9,7 +9,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 4643819284829367483}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: groundCheck
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -45,7 +45,8 @@ GameObject:
   - component: {fileID: 5021373481362314731}
   - component: {fileID: 6060644265234998985}
   - component: {fileID: 163697663662328326}
-  m_Layer: 0
+  - component: {fileID: 4563273408134852679}
+  m_Layer: 3
   m_Name: EnemyTest
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -153,6 +154,7 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 4294967295
   fallPushDuration: 0.2
+  wallCheckDistance: 0.6
 --- !u!50 &5021373481362314731
 Rigidbody2D:
   serializedVersion: 5
@@ -272,3 +274,19 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 1, y: 1}
   m_EdgeRadius: 0
+--- !u!114 &4563273408134852679
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8491416978714039933}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2b6389ef286b97ef1bdd57ee9363ad9a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyHealth
+  knockbackDuration: 0.15
+  maxHealth: 10
+  knockbackForce: 7
+  flashDuration: 0.1

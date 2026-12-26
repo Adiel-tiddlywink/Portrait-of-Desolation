@@ -3,10 +3,13 @@ using UnityEngine;
 public class RoomConnections : MonoBehaviour
 {
     [Header("Room References")]
-    public GameObject room01;
-    public GameObject room02;
+    [Tooltip("The room this door belongs to (will be turned off).")]
+    public GameObject currentRoom;
 
-    [Tooltip("The door in the target room where the player spawns.")]
+    [Tooltip("The destination room to enter (will be turned on).")]
+    public GameObject targetRoom;
+
+    [Tooltip("The door or spawn spot in the target room where the player appears.")]
     public Transform exitPoint;
 
     private bool isPlayerInRange;
@@ -29,10 +32,9 @@ public class RoomConnections : MonoBehaviour
             player.transform.position = exitPoint.position;
         }
 
-        // Toggle room states so only the destination room stays active
-        bool isRoom01Active = room01.activeSelf;
-        room01.SetActive(!isRoom01Active);
-        room02.SetActive(isRoom01Active);
+        // Turn off the room you are leaving and turn on the room you are entering
+        if (currentRoom != null) currentRoom.SetActive(false);
+        if (targetRoom != null) targetRoom.SetActive(true);
     }
 
     // Reset range flag when room disables because OnTriggerExit2D won't fire on inactive objects
