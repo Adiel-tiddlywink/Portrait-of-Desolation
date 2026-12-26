@@ -4,16 +4,15 @@ using UnityEngine.EventSystems;
 
 public class MainMenu : MonoBehaviour
 {
-    // Clears UI button focus so nothing stays selected during unload, then loads the game scene.
     public void PlayGame()
     {
+        // Clear UI focus before unloading the menu scene
         if (EventSystem.current != null)
             EventSystem.current.SetSelectedGameObject(null);
 
         SceneManager.LoadScene("SceneGameBegin");
     }
 
-    // Closes the game. It does nothing inside the editor.
     public void QuitGame()
     {
         Application.Quit();

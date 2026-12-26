@@ -2,52 +2,51 @@ using UnityEngine;
 
 public class RoomConnections : MonoBehaviour
 {
-    // The two rooms in the scene. Drag the room objects in, not the doors.
-    public GameObject Room_01;
-    public GameObject Room_02;
+    [Header("Room References")]
+    public GameObject room01;
+    public GameObject room02;
 
-    // The door in the other room, where the player appears.
+    [Tooltip("The door in the target room where the player spawns.")]
     public Transform exitPoint;
 
-    // True only while the player is standing at this door.
     private bool isPlayerInRange;
 
-    void Update()
+    private void Update()
     {
-        // Press E, S, or Down at the door to switch rooms.
-        if (isPlayerInRange && (Input.GetKeyDown(KeyCode.E) || Input.GetKeyDown(KeyCode.S) || Input.GetKeyDown(KeyCode.DownArrow))) UseDoor();
+        if (PauseMenu.IsGamePaused || DialogueManager.IsTalking) return;
+
+        if (isPlayerInRange && Input.GetKeyDown(KeyCode.UpArrow))
+        {
+            UseDoor();
+        }
     }
 
-    void UseDoor()
+    public void UseDoor()
     {
-        // Put the player at the other door.
         GameObject player = GameObject.FindWithTag("Player");
-        player.transform.position = exitPoint.position;
+        if (player != null && exitPoint != null)
+        {
+            player.transform.position = exitPoint.position;
+        }
 
-        // "!" means "the opposite" (true becomes false, false becomes true).
-        // If Room_01 is on (true): Room_01 is set to the opposite (off),
-        // and Room_02 is set to the same value (on).
-        // If Room_01 is off (false), it flips the other way.
-        // So exactly one room is on at a time.
-        bool isRoom1Active = Room_01.activeSelf;
-        Room_01.SetActive(!isRoom1Active);
-        Room_02.SetActive(isRoom1Active);
+        // Toggle room states so only the destination room stays active
+        bool isRoom01Active = room01.activeSelf;
+        room01.SetActive(!isRoom01Active);
+        room02.SetActive(isRoom01Active);
     }
 
-    // Runs when the room turns off. Resets the "player is near" flag.
-    void OnDisable()
+    // Reset range flag when room disables because OnTriggerExit2D won't fire on inactive objects
+    private void OnDisable()
     {
         isPlayerInRange = false;
     }
 
-    // The player walked into the door's trigger area.
-    void OnTriggerEnter2D(Collider2D other)
+    private void OnTriggerEnter2D(Collider2D other)
     {
         if (other.CompareTag("Player")) isPlayerInRange = true;
     }
 
-    // The player walked away from the door.
-    void OnTriggerExit2D(Collider2D other)
+    private void OnTriggerExit2D(Collider2D other)
     {
         if (other.CompareTag("Player")) isPlayerInRange = false;
     }

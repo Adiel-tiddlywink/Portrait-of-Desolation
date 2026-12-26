@@ -18,8 +18,6 @@ public class DialogueManager : MonoBehaviour
     int index;
     bool typing;
     int startFrame;
-
-    // Tracks the last character index of the current page so skipping typing doesn't jump ahead.
     int currentPageEndChar;
 
     void Awake()
@@ -51,31 +49,27 @@ public class DialogueManager : MonoBehaviour
     void Update()
     {
         if (!IsTalking) return;
-        if (Time.frameCount == startFrame) return;
+        if (Time.frameCount == startFrame) return; // prevents the E press that started dialogue from immediately skipping
         if (!Input.GetKeyDown(KeyCode.E)) return;
 
         if (typing)
         {
-            // Reveal the rest of the CURRENT page immediately.
             StopAllCoroutines();
             textBox.maxVisibleCharacters = currentPageEndChar + 1;
             typing = false;
         }
         else if (textBox.pageToDisplay < textBox.textInfo.pageCount)
         {
-            // More pages left in this same line: flip to the next page and type it.
             textBox.pageToDisplay++;
             StartCoroutine(TypeCurrentPage());
         }
         else if (index < lines.Length - 1)
         {
-            // No more pages in this line: move to the next line in the array.
             index++;
             StartCoroutine(TypeLine(lines[index]));
         }
         else
         {
-            // All pages and lines finished: close the box.
             StartCoroutine(Close());
         }
     }
@@ -86,14 +80,10 @@ public class DialogueManager : MonoBehaviour
         textBox.pageToDisplay = 1;
         textBox.maxVisibleCharacters = 0;
 
-        // Wait 1 frame so Unity's Canvas calculates the stretched RectTransform size!
+        // Wait a frame for UI layout to update, then briefly show all text so TMP calculates page breaks right
         yield return null;
-
-        // Now let TMP measure page breaks at the true panel size
         textBox.maxVisibleCharacters = int.MaxValue;
         textBox.ForceMeshUpdate();
-
-        // Hide characters again before typing starts
         textBox.maxVisibleCharacters = 0;
 
         yield return StartCoroutine(TypeCurrentPage());
@@ -103,7 +93,7 @@ public class DialogueManager : MonoBehaviour
     {
         typing = true;
 
-        // Get the exact character range for the active page (pageToDisplay starts at 1, array starts at 0).
+        // pageToDisplay starts at 1, pageInfo array starts at 0
         TMP_PageInfo pageInfo = textBox.textInfo.pageInfo[textBox.pageToDisplay - 1];
         int firstChar = pageInfo.firstCharacterIndex;
         currentPageEndChar = pageInfo.lastCharacterIndex;
@@ -112,6 +102,7 @@ public class DialogueManager : MonoBehaviour
         {
             textBox.maxVisibleCharacters = i + 1;
 
+            // Play voice blip every other letter so it doesn't sound like static
             char c = textBox.textInfo.characterInfo[i].character;
             if (char.IsLetterOrDigit(c) && i % 2 == 0 && !currentVoice.IsNull)
             {
@@ -127,7 +118,7 @@ public class DialogueManager : MonoBehaviour
     IEnumerator Close()
     {
         panel.SetActive(false);
-        yield return null;
+        yield return null; // wait 1 frame before unlocking input so E doesn't re-trigger the NPC
         IsTalking = false;
     }
 }

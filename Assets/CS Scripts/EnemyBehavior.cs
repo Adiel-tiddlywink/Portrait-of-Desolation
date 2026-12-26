@@ -3,43 +3,25 @@ using UnityEngine;
 public class EnemyBehavior : MonoBehaviour
 {
     [Header("Movement Settings")]
-    // How fast the enemy walks toward the player, in units per second.
     public float speed = 3.5f;
-
-    // How close the player must get before the enemy starts chasing.
     public float chaseRange = 8f;
-
-    // Multiplier on Unity's normal gravity so the enemy falls cleanly off ledges.
     public float gravity = 3f;
-
-    // How long (in seconds) the enemy keeps walking past the player before turning around.
     public float turnaroundDelay = 0.45f;
 
     [Header("Combat & Knockback")]
-    // How much health the player loses when touching this enemy.
     public int contactDamage = 1;
-
-    // How hard the player gets launched sideways when hit.
     public float knockbackForceX = 10f;
-
-    // How high the player gets popped upward when hit.
     public float knockbackForceY = 6f;
 
-    [Header("Ground & Edge Fix")]
-    // Optional point at the enemy's feet to check if it is touching the floor.
+    [Header("Ground & Wall Detection")]
     public Transform groundCheck;
-
-    // Size of the invisible circle used to detect the floor at groundCheck.
     public float groundCheckRadius = 0.2f;
-
-    // Which Unity layers count as solid ground.
     public LayerMask groundLayer;
-
-    // Brief forward push when stepping off a ledge so the enemy clears the corner cleanly.
     public float fallPushDuration = 0.2f;
+    public float wallCheckDistance = 0.6f;
 
-    // Cached references and internal state trackers.
     private Rigidbody2D rb;
+    private EnemyHealth enemyHealth;
     private Transform player;
     private bool wasGrounded;
     private float fallPushTimer;
@@ -49,20 +31,17 @@ public class EnemyBehavior : MonoBehaviour
 
     void Start()
     {
-        // Grab the Rigidbody2D, set its gravity, and lock rotation so it never tips over.
         rb = GetComponent<Rigidbody2D>();
+        enemyHealth = GetComponent<EnemyHealth>();
         rb.gravityScale = gravity;
         rb.freezeRotation = true;
 
-        // Find the player by tag so we know where to chase.
         GameObject playerObj = GameObject.FindGameObjectWithTag("Player");
         if (playerObj != null)
         {
             player = playerObj.transform;
 
-            // Tell Unity's physics engine to ignore physical collisions between all solid
-            // colliders on the enemy and player, so the player passes right through instead
-            // of getting pushed around. Triggers are skipped so contact damage still works.
+            // Ignore solid collisions with player so enemies don't push them around, keep triggers for damage
             Collider2D[] enemyCols = GetComponentsInChildren<Collider2D>();
             Collider2D[] playerCols = playerObj.GetComponentsInChildren<Collider2D>();
             foreach (var eCol in enemyCols)
@@ -77,26 +56,25 @@ public class EnemyBehavior : MonoBehaviour
         }
         else
         {
-            // Warn in the Console if no object in the scene has the "Player" tag.
             Debug.LogWarning($"{gameObject.name}: No GameObject with tag Player found!");
         }
     }
 
     void FixedUpdate()
     {
-        // Stop early if there is no player to chase.
         if (player == null) return;
 
-        // Check if the enemy is standing on the ground (using groundCheck if set, or vertical speed).
+        // Pause AI movement briefly while knocked back so horizontal knockback isn't overwritten
+        if (enemyHealth != null && enemyHealth.IsKnockedBack) return;
+
         bool isGrounded = groundCheck != null
             ? Physics2D.OverlapCircle(groundCheck.position, groundCheckRadius, groundLayer)
             : Mathf.Abs(rb.linearVelocity.y) < 0.05f;
 
-        // Measure sideways distance and total straight-line distance to the player.
         float horizontalDelta = player.position.x - transform.position.x;
         float distanceToPlayer = Vector2.Distance(transform.position, player.position);
 
-        // If the enemy just stepped off a ledge this frame, start the brief ledge-clearing push.
+        // Small forward push when walking off ledges so the collider doesn't get stuck on corners
         if (wasGrounded && !isGrounded)
         {
             fallPushTimer = fallPushDuration;
@@ -104,7 +82,6 @@ public class EnemyBehavior : MonoBehaviour
         }
         wasGrounded = isGrounded;
 
-        // While the ledge-clearing timer is active, nudge forward at half speed so it doesn't snag.
         if (!isGrounded && fallPushTimer > 0f)
         {
             fallPushTimer -= Time.fixedDeltaTime;
@@ -112,8 +89,7 @@ public class EnemyBehavior : MonoBehaviour
             return;
         }
 
-        // Wait for turnaroundDelay seconds before flipping around after walking past the player.
-        // The 0.2f deadzone stops rapid left-right jitter when directly overlapping.
+        // 0.2f deadzone stops sprite from rapidly flipping back and forth when overlapping player
         float desiredDirectionX = Mathf.Sign(horizontalDelta);
         if (desiredDirectionX != currentDirectionX && Mathf.Abs(horizontalDelta) > 0.2f)
         {
@@ -129,11 +105,28 @@ public class EnemyBehavior : MonoBehaviour
             turnaroundTimer = 0f;
         }
 
-        // Chase the player when inside chaseRange; otherwise stand still horizontally.
+        // Stop horizontal push if a wall or low platform blocks the enemy's path (ignoring own colliders)
+        bool isWallBlocked = false;
+        RaycastHit2D[] hits = Physics2D.RaycastAll(
+            transform.position,
+            Vector2.right * currentDirectionX,
+            wallCheckDistance,
+            groundLayer
+        );
+        foreach (RaycastHit2D hit in hits)
+        {
+            if (hit.collider != null && !hit.collider.isTrigger && !hit.collider.transform.IsChildOf(transform))
+            {
+                isWallBlocked = true;
+                break;
+            }
+        }
+
         if (distanceToPlayer < chaseRange)
         {
-            rb.linearVelocity = new Vector2(currentDirectionX * speed, rb.linearVelocity.y);
             transform.localScale = new Vector3(currentDirectionX, 1f, 1f);
+            float moveX = isWallBlocked ? 0f : currentDirectionX * speed;
+            rb.linearVelocity = new Vector2(moveX, rb.linearVelocity.y);
         }
         else
         {
@@ -141,18 +134,14 @@ public class EnemyBehavior : MonoBehaviour
         }
     }
 
-    // Unity calls this every physics frame while the player overlaps the enemy's trigger collider.
-    // Using Stay instead of Enter means if invincibility frames expire while still touching,
-    // the player immediately takes damage again instead of having to leave and re-enter.
+    // Using Stay instead of Enter so standing inside an enemy still damages the player once i-frames wear off
     void OnTriggerStay2D(Collider2D other)
     {
-        // Only hurt objects tagged "Player".
         if (!other.CompareTag("Player")) return;
 
         PlayerHealth playerHealth = other.GetComponent<PlayerHealth>();
         if (playerHealth != null && !playerHealth.IsInvincible)
         {
-            // Push the player away from the enemy's center (or in the enemy's facing direction if dead-center).
             float knockbackDir = Mathf.Sign(other.transform.position.x - transform.position.x);
             if (knockbackDir == 0f) knockbackDir = currentDirectionX;
 
@@ -161,18 +150,21 @@ public class EnemyBehavior : MonoBehaviour
         }
     }
 
-    // Draws colored helper circles in the Scene view when this enemy is selected.
     void OnDrawGizmosSelected()
     {
-        // Yellow circle = chase range.
         Gizmos.color = Color.yellow;
         Gizmos.DrawWireSphere(transform.position, chaseRange);
 
-        // Green circle = ground check radius at feet.
         if (groundCheck != null)
         {
             Gizmos.color = Color.green;
             Gizmos.DrawWireSphere(groundCheck.position, groundCheckRadius);
         }
+
+        Gizmos.color = Color.red;
+        Gizmos.DrawLine(
+            transform.position,
+            transform.position + Vector3.right * currentDirectionX * wallCheckDistance
+        );
     }
 }

@@ -9,7 +9,6 @@ Library: /home/AdielT/Desktop/personal 2d project/Temp/BurstOutput/Data/Plugins/
 --target-framework=NetFramework
 --generate-link-xml=Temp/burst.link.xml
 --temp-folder=/home/AdielT/Desktop/personal 2d project/Temp/Burst
---debug=Full
 --emit-version-symbol=True
 --key-folder=/home/AdielT/Unity/Hub/Editor/6000.6.12f1/Editor/Data/PlaybackEngines/LinuxStandaloneSupport
 --decode-folder=/home/AdielT/Desktop/personal 2d project/Library/Burst
@@ -51,7 +50,6 @@ Library: /home/AdielT/Desktop/personal 2d project/Temp/BurstOutput/Data/Plugins/
 --target-framework=NetFramework
 --generate-link-xml=Temp/burst.link.xml
 --temp-folder=/home/AdielT/Desktop/personal 2d project/Temp/Burst
---debug=Full
 --emit-version-symbol=True
 --key-folder=/home/AdielT/Unity/Hub/Editor/6000.6.12f1/Editor/Data/PlaybackEngines/LinuxStandaloneSupport
 --decode-folder=/home/AdielT/Desktop/personal 2d project/Library/Burst
@@ -93,7 +91,6 @@ Library: /home/AdielT/Desktop/personal 2d project/Temp/BurstOutput/Data/Plugins/
 --target-framework=NetFramework
 --generate-link-xml=Temp/burst.link.xml
 --temp-folder=/home/AdielT/Desktop/personal 2d project/Temp/Burst
---debug=Full
 --emit-version-symbol=True
 --key-folder=/home/AdielT/Unity/Hub/Editor/6000.6.12f1/Editor/Data/PlaybackEngines/LinuxStandaloneSupport
 --decode-folder=/home/AdielT/Desktop/personal 2d project/Library/Burst
@@ -135,7 +132,6 @@ Library: /home/AdielT/Desktop/personal 2d project/Temp/BurstOutput/Data/Plugins/
 --target-framework=NetFramework
 --generate-link-xml=Temp/burst.link.xml
 --temp-folder=/home/AdielT/Desktop/personal 2d project/Temp/Burst
---debug=Full
 --emit-version-symbol=True
 --key-folder=/home/AdielT/Unity/Hub/Editor/6000.6.12f1/Editor/Data/PlaybackEngines/LinuxStandaloneSupport
 --decode-folder=/home/AdielT/Desktop/personal 2d project/Library/Burst
@@ -179,7 +175,6 @@ Library: /home/AdielT/Desktop/personal 2d project/Temp/BurstOutput/Data/Plugins/
 --float-mode=Fast
 --generate-link-xml=Temp/burst.link.xml
 --temp-folder=/home/AdielT/Desktop/personal 2d project/Temp/Burst
---debug=Full
 --emit-version-symbol=True
 --key-folder=/home/AdielT/Unity/Hub/Editor/6000.6.12f1/Editor/Data/PlaybackEngines/LinuxStandaloneSupport
 --decode-folder=/home/AdielT/Desktop/personal 2d project/Library/Burst
@@ -200,7 +195,6 @@ Library: /home/AdielT/Desktop/personal 2d project/Temp/BurstOutput/Data/Plugins/
 --float-mode=Fast
 --generate-link-xml=Temp/burst.link.xml
 --temp-folder=/home/AdielT/Desktop/personal 2d project/Temp/Burst
---debug=Full
 --emit-version-symbol=True
 --key-folder=/home/AdielT/Unity/Hub/Editor/6000.6.12f1/Editor/Data/PlaybackEngines/LinuxStandaloneSupport
 --decode-folder=/home/AdielT/Desktop/personal 2d project/Library/Burst
@@ -219,7 +213,6 @@ Library: /home/AdielT/Desktop/personal 2d project/Temp/BurstOutput/Data/Plugins/
 --target-framework=NetFramework
 --generate-link-xml=Temp/burst.link.xml
 --temp-folder=/home/AdielT/Desktop/personal 2d project/Temp/Burst
---debug=Full
 --emit-version-symbol=True
 --key-folder=/home/AdielT/Unity/Hub/Editor/6000.6.12f1/Editor/Data/PlaybackEngines/LinuxStandaloneSupport
 --decode-folder=/home/AdielT/Desktop/personal 2d project/Library/Burst
@@ -261,7 +254,6 @@ Library: /home/AdielT/Desktop/personal 2d project/Temp/BurstOutput/Data/Plugins/
 --target-framework=NetFramework
 --generate-link-xml=Temp/burst.link.xml
 --temp-folder=/home/AdielT/Desktop/personal 2d project/Temp/Burst
---debug=Full
 --emit-version-symbol=True
 --key-folder=/home/AdielT/Unity/Hub/Editor/6000.6.12f1/Editor/Data/PlaybackEngines/LinuxStandaloneSupport
 --decode-folder=/home/AdielT/Desktop/personal 2d project/Library/Burst
@@ -303,7 +295,6 @@ Library: /home/AdielT/Desktop/personal 2d project/Temp/BurstOutput/Data/Plugins/
 --target-framework=NetFramework
 --generate-link-xml=Temp/burst.link.xml
 --temp-folder=/home/AdielT/Desktop/personal 2d project/Temp/Burst
---debug=Full
 --emit-version-symbol=True
 --key-folder=/home/AdielT/Unity/Hub/Editor/6000.6.12f1/Editor/Data/PlaybackEngines/LinuxStandaloneSupport
 --decode-folder=/home/AdielT/Desktop/personal 2d project/Library/Burst
@@ -337,7 +328,6 @@ Library: /home/AdielT/Desktop/personal 2d project/Temp/BurstOutput/Data/Plugins/
 --target-framework=NetFramework
 --generate-link-xml=Temp/burst.link.xml
 --temp-folder=/home/AdielT/Desktop/personal 2d project/Temp/Burst
---debug=Full
 --emit-version-symbol=True
 --key-folder=/home/AdielT/Unity/Hub/Editor/6000.6.12f1/Editor/Data/PlaybackEngines/LinuxStandaloneSupport
 --decode-folder=/home/AdielT/Desktop/personal 2d project/Library/Burst
@@ -371,7 +361,6 @@ Library: /home/AdielT/Desktop/personal 2d project/Temp/BurstOutput/Data/Plugins/
 --target-framework=NetFramework
 --generate-link-xml=Temp/burst.link.xml
 --temp-folder=/home/AdielT/Desktop/personal 2d project/Temp/Burst
---debug=Full
 --emit-version-symbol=True
 --key-folder=/home/AdielT/Unity/Hub/Editor/6000.6.12f1/Editor/Data/PlaybackEngines/LinuxStandaloneSupport
 --decode-folder=/home/AdielT/Desktop/personal 2d project/Library/Burst
@@ -413,7 +402,6 @@ Library: /home/AdielT/Desktop/personal 2d project/Temp/BurstOutput/Data/Plugins/
 --target-framework=NetFramework
 --generate-link-xml=Temp/burst.link.xml
 --temp-folder=/home/AdielT/Desktop/personal 2d project/Temp/Burst
---debug=Full
 --emit-version-symbol=True
 --key-folder=/home/AdielT/Unity/Hub/Editor/6000.6.12f1/Editor/Data/PlaybackEngines/LinuxStandaloneSupport
 --decode-folder=/home/AdielT/Desktop/personal 2d project/Library/Burst
@@ -455,7 +443,6 @@ Library: /home/AdielT/Desktop/personal 2d project/Temp/BurstOutput/Data/Plugins/
 --target-framework=NetFramework
 --generate-link-xml=Temp/burst.link.xml
 --temp-folder=/home/AdielT/Desktop/personal 2d project/Temp/Burst
---debug=Full
 --emit-version-symbol=True
 --key-folder=/home/AdielT/Unity/Hub/Editor/6000.6.12f1/Editor/Data/PlaybackEngines/LinuxStandaloneSupport
 --decode-folder=/home/AdielT/Desktop/personal 2d project/Library/Burst
@@ -497,7 +484,6 @@ Library: /home/AdielT/Desktop/personal 2d project/Temp/BurstOutput/Data/Plugins/
 --target-framework=NetFramework
 --generate-link-xml=Temp/burst.link.xml
 --temp-folder=/home/AdielT/Desktop/personal 2d project/Temp/Burst
---debug=Full
 --emit-version-symbol=True
 --key-folder=/home/AdielT/Unity/Hub/Editor/6000.6.12f1/Editor/Data/PlaybackEngines/LinuxStandaloneSupport
 --decode-folder=/home/AdielT/Desktop/personal 2d project/Library/Burst
