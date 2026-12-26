@@ -3,13 +3,8 @@ using UnityEngine;
 public class RoomConnections : MonoBehaviour
 {
     [Header("Room References")]
-    [Tooltip("The room this door belongs to (will be turned off).")]
     public GameObject currentRoom;
-
-    [Tooltip("The destination room to enter (will be turned on).")]
     public GameObject targetRoom;
-
-    [Tooltip("The door or spawn spot in the target room where the player appears.")]
     public Transform exitPoint;
 
     private bool isPlayerInRange;
@@ -27,12 +22,21 @@ public class RoomConnections : MonoBehaviour
     public void UseDoor()
     {
         GameObject player = GameObject.FindWithTag("Player");
-        if (player != null && exitPoint != null)
+        if (player != null)
         {
-            player.transform.position = exitPoint.position;
+            if (exitPoint != null)
+            {
+                player.transform.position = exitPoint.position;
+            }
+
+            // Track the new active room so respawning turns off the right room
+            PlayerHealth playerHealth = player.GetComponent<PlayerHealth>();
+            if (playerHealth != null)
+            {
+                playerHealth.currentRoom = targetRoom;
+            }
         }
 
-        // Turn off the room you are leaving and turn on the room you are entering
         if (currentRoom != null) currentRoom.SetActive(false);
         if (targetRoom != null) targetRoom.SetActive(true);
     }

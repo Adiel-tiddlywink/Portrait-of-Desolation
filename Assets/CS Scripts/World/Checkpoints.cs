@@ -13,7 +13,7 @@ public class Checkpoint : MonoBehaviour
         }
     }
 
-    // Set this checkpoint as the new respawn spot and heal to full
+    // Save this bench's position and parent room, then heal to full
     public void ActivateCheckpoint()
     {
         GameObject player = GameObject.FindWithTag("Player");
@@ -22,7 +22,7 @@ public class Checkpoint : MonoBehaviour
         PlayerHealth playerHealth = player.GetComponent<PlayerHealth>();
         if (playerHealth != null)
         {
-            playerHealth.SetRespawnPoint(spawnPoint);
+            playerHealth.SetRespawnPoint(spawnPoint, transform.root.gameObject);
             playerHealth.currentHealth = playerHealth.maxHealth;
 
             if (playerHealth.healthSlider != null)
@@ -34,4 +34,3 @@ public class Checkpoint : MonoBehaviour
         }
     }
 }
-

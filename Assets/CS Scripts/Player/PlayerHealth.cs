@@ -4,14 +4,15 @@ using UnityEngine.UI;
 
 public class PlayerHealth : MonoBehaviour
 {
-    [Header("Health & i-Frames")]
+    [Header("Health & Invincibility")]
     public int maxHealth = 5;
     public int currentHealth;
     public float invincibilityDuration = 1.2f;
     public float knockbackLockDuration = 0.2f;
 
     [Header("Death & Respawn")]
-    public Transform respawnPoint; // uses starting position if left empty
+    public Transform respawnPoint; // Falls back to starting position if left empty
+    public GameObject currentRoom; // Tracks whichever room the player is currently in
     public float respawnDelay = 1.0f;
 
     [Header("UI Reference")]
@@ -21,14 +22,15 @@ public class PlayerHealth : MonoBehaviour
     public bool IsKnockedBack { get; private set; }
     public bool IsDead { get; private set; }
 
-    private Rigidbody2D rb;
+    private Rigidbody2D rigidBody;
     private SpriteRenderer spriteRenderer;
     private Vector3 defaultSpawnPosition;
+    private GameObject respawnRoom;
 
-    void Start()
+    private void Start()
     {
         currentHealth = maxHealth;
-        rb = GetComponent<Rigidbody2D>();
+        rigidBody = GetComponent<Rigidbody2D>();
         spriteRenderer = GetComponentInChildren<SpriteRenderer>();
         defaultSpawnPosition = transform.position;
 
@@ -57,9 +59,9 @@ public class PlayerHealth : MonoBehaviour
             return;
         }
 
-        if (rb != null)
+        if (rigidBody != null)
         {
-            rb.linearVelocity = knockbackVelocity;
+            rigidBody.linearVelocity = knockbackVelocity;
         }
 
         StartCoroutine(KnockbackRoutine());
@@ -73,10 +75,10 @@ public class PlayerHealth : MonoBehaviour
         IsKnockedBack = false;
         Debug.Log("Player died! Respawning...");
 
-        if (rb != null)
+        if (rigidBody != null)
         {
-            rb.linearVelocity = Vector2.zero;
-            rb.simulated = false;
+            rigidBody.linearVelocity = Vector2.zero;
+            rigidBody.simulated = false;
         }
 
         if (spriteRenderer != null)
@@ -86,6 +88,17 @@ public class PlayerHealth : MonoBehaviour
 
         yield return new WaitForSeconds(respawnDelay);
 
+        // Switch back to the bench's room if the player died in a different room
+        if (respawnRoom != null)
+        {
+            if (currentRoom != null && currentRoom != respawnRoom)
+            {
+                currentRoom.SetActive(false);
+            }
+            respawnRoom.SetActive(true);
+            currentRoom = respawnRoom;
+        }
+
         transform.position = respawnPoint != null ? respawnPoint.position : defaultSpawnPosition;
         currentHealth = maxHealth;
 
@@ -94,10 +107,10 @@ public class PlayerHealth : MonoBehaviour
             healthSlider.value = currentHealth;
         }
 
-        if (rb != null)
+        if (rigidBody != null)
         {
-            rb.simulated = true;
-            rb.linearVelocity = Vector2.zero;
+            rigidBody.simulated = true;
+            rigidBody.linearVelocity = Vector2.zero;
         }
 
         if (spriteRenderer != null)
@@ -106,12 +119,14 @@ public class PlayerHealth : MonoBehaviour
         }
 
         IsDead = false;
-        StartCoroutine(InvincibilityRoutine()); // brief spawn protection
+        StartCoroutine(InvincibilityRoutine()); // Brief spawn protection
     }
 
-    public void SetRespawnPoint(Transform newSpawnPoint)
+    public void SetRespawnPoint(Transform newSpawnPoint, GameObject newRespawnRoom = null)
     {
         respawnPoint = newSpawnPoint;
+        respawnRoom = newRespawnRoom;
+        currentRoom = newRespawnRoom;
     }
 
     private IEnumerator KnockbackRoutine()
@@ -135,7 +150,7 @@ public class PlayerHealth : MonoBehaviour
             elapsed += 0.1f;
         }
 
-        // Make sure sprite isn't stuck invisible if the loop ends on an off-blink
+        // Guarantee sprite visibility if the loop ends on a hidden blink frame
         if (spriteRenderer != null)
             spriteRenderer.enabled = true;
 
