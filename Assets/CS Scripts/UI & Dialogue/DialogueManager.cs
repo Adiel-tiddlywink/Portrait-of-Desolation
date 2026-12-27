@@ -46,11 +46,20 @@ public class DialogueManager : MonoBehaviour
         StartCoroutine(TypeLine(lines[0]));
     }
 
+    // Immediately closes dialogue when the player gets hit mid-conversation
+    public void ForceClose()
+    {
+        StopAllCoroutines();
+        if (panel != null) panel.SetActive(false);
+        typing = false;
+        IsTalking = false;
+    }
+
     void Update()
     {
-        if (!IsTalking) return;
-        if (Time.frameCount == startFrame) return; // prevents the E press that started dialogue from immediately skipping
-        if (!Input.GetKeyDown(KeyCode.E)) return;
+        if (!IsTalking || PauseMenu.IsGamePaused) return;
+        if (Time.frameCount == startFrame) return; // prevents the button press that started dialogue from immediately skipping
+        if (!Input.GetKeyDown(KeyCode.UpArrow) && !Input.GetKeyDown(KeyCode.Z) && !Input.GetKeyDown(KeyCode.E)) return;
 
         if (typing)
         {
@@ -118,7 +127,7 @@ public class DialogueManager : MonoBehaviour
     IEnumerator Close()
     {
         panel.SetActive(false);
-        yield return null; // wait 1 frame before unlocking input so E doesn't re-trigger the NPC
+        yield return null; // wait 1 frame before unlocking input so UpArrow doesn't re-trigger the NPC
         IsTalking = false;
     }
 }

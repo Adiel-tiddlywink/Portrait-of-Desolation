@@ -113,3 +113,11 @@ InitTestScene*.unity*
 # Auto-generated cache in Assets folder
 /[Aa]ssets/[Ss]ceneDependencyCache*
 Assets/_Recovery*
+
+POD_Data/
+POD_BackUp*/
+/*.x86_64
+/*.so
+/*.so.0
+.cache/
+.unsaved/

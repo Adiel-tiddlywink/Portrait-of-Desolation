@@ -12,7 +12,9 @@ public class DialogueTrigger : MonoBehaviour
 
     void Update()
     {
-        if (playerInRange && !startAutomatically && !DialogueManager.IsTalking && Input.GetKeyDown(KeyCode.E)) Talk();
+        if (PauseMenu.IsGamePaused) return;
+
+        if (playerInRange && !startAutomatically && !DialogueManager.IsTalking && Input.GetKeyDown(KeyCode.UpArrow)) Talk();
     }
 
     void Talk()

@@ -12,8 +12,8 @@ public class PlayerHealth : MonoBehaviour
 
     [Header("Death & Respawn")]
     public Transform respawnPoint; // Falls back to starting position if left empty
-    public GameObject currentRoom; // Tracks whichever room the player is currently in
-    public float respawnDelay = 1.0f;
+    public GameObject currentRoom; // Assign your starting room (e.g. Room_01) in the Inspector
+    public float respawnDelay = 0.35f;
 
     [Header("UI Reference")]
     public Slider healthSlider;
@@ -33,6 +33,7 @@ public class PlayerHealth : MonoBehaviour
         rigidBody = GetComponent<Rigidbody2D>();
         spriteRenderer = GetComponentInChildren<SpriteRenderer>();
         defaultSpawnPosition = transform.position;
+        respawnRoom = currentRoom;
 
         if (healthSlider != null)
         {
@@ -41,9 +42,15 @@ public class PlayerHealth : MonoBehaviour
         }
     }
 
-    public void TakeDamage(int damage, Vector2 knockbackVelocity, string attackerName = "Enemy")
+    public void TakeDamage(int damage, Vector2 knockbackVelocity, string attackerName = "Enemy", bool ignoreInvincibility = false)
     {
-        if (IsInvincible || IsDead || currentHealth <= 0) return;
+        if ((!ignoreInvincibility && IsInvincible) || IsDead || currentHealth <= 0) return;
+
+        // Kick the player out of dialogue if an enemy hits them mid-conversation
+        if (DialogueManager.IsTalking && DialogueManager.Instance != null)
+        {
+            DialogueManager.Instance.ForceClose();
+        }
 
         currentHealth = Mathf.Clamp(currentHealth - damage, 0, maxHealth);
         Debug.Log($"Player took {damage} damage from {attackerName}! Health: {currentHealth}/{maxHealth}");
@@ -53,8 +60,16 @@ public class PlayerHealth : MonoBehaviour
             healthSlider.value = currentHealth;
         }
 
+        // Heavy Hollow Knight-style hitstop and camera shake when taking damage (skip on out-of-bounds respawn)
+        if (!ignoreInvincibility)
+        {
+            if (Hitstop.Instance != null) Hitstop.Instance.Freeze(0.08f);
+            if (CameraFollow.Instance != null) CameraFollow.Instance.Shake(0.25f, 0.35f);
+        }
+
         if (currentHealth <= 0)
         {
+            StopAllCoroutines(); // Cancel any active blink/knockback coroutines immediately
             StartCoroutine(DeathAndRespawnRoutine());
             return;
         }
@@ -88,7 +103,7 @@ public class PlayerHealth : MonoBehaviour
 
         yield return new WaitForSeconds(respawnDelay);
 
-        // Switch back to the bench's room if the player died in a different room
+        // Switch back to the bench's room (or starting room) if the player died in a different room
         if (respawnRoom != null)
         {
             if (currentRoom != null && currentRoom != respawnRoom)
@@ -119,7 +134,7 @@ public class PlayerHealth : MonoBehaviour
         }
 
         IsDead = false;
-        StartCoroutine(InvincibilityRoutine()); // Brief spawn protection
+        StartCoroutine(InvincibilityRoutine()); // Brief spawn protection against enemies
     }
 
     public void SetRespawnPoint(Transform newSpawnPoint, GameObject newRespawnRoom = null)

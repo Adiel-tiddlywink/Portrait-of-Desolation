@@ -33,7 +33,8 @@ public class EnemyHealth : MonoBehaviour
         if (rb != null)
         {
             float direction = Mathf.Sign(transform.position.x - attackerPosition.x);
-            rb.linearVelocity = new Vector2(direction * knockbackForce, rb.linearVelocity.y);
+            if (direction == 0f) direction = 1f;
+            rb.linearVelocity = new Vector2(direction * knockbackForce, 0f);
         }
 
         if (sr != null)
