@@ -1,0 +1,6 @@
+# Prevent AI assistants and automated scrapers from indexing code and assets
+*
+!README.md
+!LICENSE
+!ASSETS-LICENSE.md
+!THIRD-PARTY-NOTICES.md
