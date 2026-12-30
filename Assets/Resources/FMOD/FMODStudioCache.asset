@@ -15,10 +15,10 @@ MonoBehaviour:
   Path: FMOD/PortraitOfDesolation/PortraitOfDesolation/Build/Desktop/Master.strings.bank
   Name: Master.strings
   StudioPath: bank:/Master.strings
-  lastModified: 639333806449690439
+  lastModified: 639341871104172203
   FileSizes:
   - Name: Desktop
-    Value: 798
+    Value: 1054
   Exists: 1
 --- !u!114 &-3160516285149237579
 MonoBehaviour:
@@ -35,11 +35,38 @@ MonoBehaviour:
   Path: FMOD/PortraitOfDesolation/PortraitOfDesolation/Build/Desktop/Master.bank
   Name: Master
   StudioPath: bank:/Master
-  lastModified: 639333806449674861
+  lastModified: 639341871104120790
   FileSizes:
   - Name: Desktop
-    Value: 7552
+    Value: 35584
   Exists: 1
+--- !u!114 &-1067259267099185892
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/EnemyHit
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorEventRef
+  Path: event:/EnemyHit
+  Guid:
+    Data1: -657094356
+    Data2: 1189288693
+    Data3: 1602662550
+    Data4: -1659961170
+  Banks:
+  - {fileID: -3160516285149237579}
+  IsStream: 0
+  Is3D: 0
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 236
 --- !u!114 &11400000
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -57,16 +84,58 @@ MonoBehaviour:
   - {fileID: -3160516285149237579}
   EditorEvents:
   - {fileID: 846770301359113487}
+  - {fileID: 822549848253796230}
+  - {fileID: -1067259267099185892}
+  - {fileID: 4094992403264221728}
+  - {fileID: 5358844464189595377}
+  - {fileID: 2665059826940174443}
   EditorParameters: []
   MasterBanks:
   - {fileID: -3160516285149237579}
   StringsBanks:
   - {fileID: -3901238617381960843}
   cacheVersion: 132097
-  cacheTime: 639333806449690439
+  cacheTime: 639341871104172203
   SerializableEventsDict:
   - key: event:/Dialogue/Blip
     index: 0
+  - key: event:/SwordSwing
+    index: 1
+  - key: event:/EnemyHit
+    index: 2
+  - key: event:/PlayerHurt
+    index: 3
+  - key: event:/PlayerSpeakEasterEgg/PlayerSpeak
+    index: 4
+  - key: event:/Dialogue/PlayerVoice
+    index: 5
+--- !u!114 &822549848253796230
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/SwordSwing
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorEventRef
+  Path: event:/SwordSwing
+  Guid:
+    Data1: -2056977456
+    Data2: 1270600129
+    Data3: -1451695488
+    Data4: 503843727
+  Banks:
+  - {fileID: -3160516285149237579}
+  IsStream: 0
+  Is3D: 0
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 104
 --- !u!114 &846770301359113487
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -94,3 +163,84 @@ MonoBehaviour:
   MinDistance: 1
   MaxDistance: 20
   Length: 110
+--- !u!114 &2665059826940174443
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/Dialogue/PlayerVoice
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorEventRef
+  Path: event:/Dialogue/PlayerVoice
+  Guid:
+    Data1: 789702150
+    Data2: 1266453812
+    Data3: 1944569255
+    Data4: -1288509084
+  Banks:
+  - {fileID: -3160516285149237579}
+  IsStream: 0
+  Is3D: 0
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 30
+--- !u!114 &4094992403264221728
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/PlayerHurt
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorEventRef
+  Path: event:/PlayerHurt
+  Guid:
+    Data1: 1153105172
+    Data2: 1102796597
+    Data3: 838613686
+    Data4: 197074051
+  Banks:
+  - {fileID: -3160516285149237579}
+  IsStream: 0
+  Is3D: 0
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 809
+--- !u!114 &5358844464189595377
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/PlayerSpeakEasterEgg/PlayerSpeak
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorEventRef
+  Path: event:/PlayerSpeakEasterEgg/PlayerSpeak
+  Guid:
+    Data1: -1768562254
+    Data2: 1299177269
+    Data3: -1765959524
+    Data4: -1313069442
+  Banks:
+  - {fileID: -3160516285149237579}
+  IsStream: 0
+  Is3D: 0
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 108

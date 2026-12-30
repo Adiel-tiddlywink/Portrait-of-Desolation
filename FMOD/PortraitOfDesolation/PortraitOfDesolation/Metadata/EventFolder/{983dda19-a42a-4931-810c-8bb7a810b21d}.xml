@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<objects serializationModel="Studio.02.04.00">
+	<object class="EventFolder" id="{983dda19-a42a-4931-810c-8bb7a810b21d}">
+		<property name="name">
+			<value>PlayerSpeakEasterEgg</value>
+		</property>
+		<relationship name="folder">
+			<destination>{74bdfc17-ec01-4343-8400-4679db65d097}</destination>
+		</relationship>
+	</object>
+</objects>

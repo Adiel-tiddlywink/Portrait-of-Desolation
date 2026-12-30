@@ -121,3 +121,5 @@ POD_BackUp*/
 /*.so.0
 .cache/
 .unsaved/
+player_hurt.mp3
+*.mp3

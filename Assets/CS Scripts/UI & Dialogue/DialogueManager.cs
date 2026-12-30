@@ -8,15 +8,26 @@ public class DialogueManager : MonoBehaviour
     public static DialogueManager Instance;
     public static bool IsTalking;
 
+    [Header("UI References")]
     public GameObject panel;
     public TMP_Text textBox;
+    public TMP_Text speakerNameText; // Optional: leave empty if you don't have a name label yet
+
+    [Header("Voices")]
     public EventReference blipSound;
+    public EventReference playerVoice;
+
+    [Header("Inner Monologue Style")]
+    public string playerSpeakerName = ""; // Leave blank to hide the name tag during thoughts
+    public Color normalTextColor = Color.white;
+    public Color thoughtTextColor = new Color(0.82f, 0.88f, 1f, 1f);
     public float letterDelay = 0.04f;
 
     EventReference currentVoice;
     string[] lines;
     int index;
     bool typing;
+    bool isThoughtActive;
     int startFrame;
     int currentPageEndChar;
 
@@ -30,17 +41,45 @@ public class DialogueManager : MonoBehaviour
 
     public void Say(params string[] newLines)
     {
-        Say(blipSound, newLines);
+        StartDialogue(blipSound, "", false, newLines);
     }
 
-    public void Say(EventReference voice, string[] newLines)
+    public void Say(EventReference voice, string[] newLines, string speakerName = "")
+    {
+        StartDialogue(voice.IsNull ? blipSound : voice, speakerName, false, newLines);
+    }
+
+    // Plays inner monologue using PlayerVoice, italic text, and thought tint
+    public void SayAsPlayer(params string[] newLines)
+    {
+        EventReference voiceToUse = playerVoice.IsNull ? blipSound : playerVoice;
+        StartDialogue(voiceToUse, playerSpeakerName, true, newLines);
+    }
+
+    private void StartDialogue(EventReference voice, string speakerName, bool isThought, string[] newLines)
     {
         currentVoice = voice;
         lines = newLines;
         index = 0;
+        isThoughtActive = isThought;
         IsTalking = true;
         panel.SetActive(true);
         startFrame = Time.frameCount;
+
+        // Apply inner monologue vs normal NPC text styling
+        if (textBox != null)
+        {
+            textBox.fontStyle = isThought ? FontStyles.Italic : FontStyles.Normal;
+            textBox.color = isThought ? thoughtTextColor : normalTextColor;
+        }
+
+        // Update optional speaker name label
+        if (speakerNameText != null)
+        {
+            bool hasName = !string.IsNullOrEmpty(speakerName);
+            speakerNameText.gameObject.SetActive(hasName);
+            if (hasName) speakerNameText.text = speakerName;
+        }
 
         StopAllCoroutines();
         StartCoroutine(TypeLine(lines[0]));
@@ -52,6 +91,7 @@ public class DialogueManager : MonoBehaviour
         StopAllCoroutines();
         if (panel != null) panel.SetActive(false);
         typing = false;
+        isThoughtActive = false;
         IsTalking = false;
     }
 
@@ -59,7 +99,13 @@ public class DialogueManager : MonoBehaviour
     {
         if (!IsTalking || PauseMenu.IsGamePaused) return;
         if (Time.frameCount == startFrame) return; // prevents the button press that started dialogue from immediately skipping
-        if (!Input.GetKeyDown(KeyCode.UpArrow) && !Input.GetKeyDown(KeyCode.Z) && !Input.GetKeyDown(KeyCode.E)) return;
+
+        bool advancePressed = Input.GetKeyDown(KeyCode.UpArrow)
+            || Input.GetKeyDown(KeyCode.Z)
+            || Input.GetKeyDown(KeyCode.E)
+            || (isThoughtActive && Input.GetKeyDown(KeyCode.A));
+
+        if (!advancePressed) return;
 
         if (typing)
         {
@@ -127,7 +173,8 @@ public class DialogueManager : MonoBehaviour
     IEnumerator Close()
     {
         panel.SetActive(false);
-        yield return null; // wait 1 frame before unlocking input so UpArrow doesn't re-trigger the NPC
+        isThoughtActive = false;
+        yield return null; // wait 1 frame before unlocking input so UpArrow/A doesn't re-trigger immediately
         IsTalking = false;
     }
 }

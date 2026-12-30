@@ -1,5 +1,6 @@
 using System.Collections;
 using UnityEngine;
+using FMODUnity;
 
 public class PlayerAttack : MonoBehaviour
 {
@@ -12,11 +13,14 @@ public class PlayerAttack : MonoBehaviour
     public int attackDamage = 1;
     public float pogoBounceForce = 12f;
     public LayerMask enemyLayers;
+    public EventReference swingSound;
+    public EventReference enemyHit;
 
     private float facingDirection = 1f;
     private float aimDirection = 0f;
     private float nextAttackTime;
     private bool isSwinging;
+    private Coroutine slashCoroutine;
 
     private PlayerHealth playerHealth;
     private Rigidbody2D rigidBody;
@@ -42,16 +46,13 @@ public class PlayerAttack : MonoBehaviour
         if (PauseMenu.IsGamePaused || DialogueManager.IsTalking) return;
         if (playerHealth != null && playerHealth.IsDead) return;
 
-        // Track horizontal facing direction (remembers last pressed direction)
         if (Input.GetKey(KeyCode.RightArrow)) facingDirection = 1f;
         if (Input.GetKey(KeyCode.LeftArrow)) facingDirection = -1f;
 
-        // Track vertical aim
         aimDirection = 0f;
         if (Input.GetKey(KeyCode.UpArrow)) aimDirection = 1f;
         if (Input.GetKey(KeyCode.DownArrow)) aimDirection = -1f;
 
-        // Only reposition attackPoint when NOT mid-swing so the slash stays locked in place
         if (!isSwinging)
         {
             UpdateAttackPointTransform();
@@ -81,16 +82,16 @@ public class PlayerAttack : MonoBehaviour
     private void Attack()
     {
         nextAttackTime = Time.time + attackCooldown;
+        RuntimeManager.PlayOneShot(swingSound);
 
         if (slashVisual != null)
         {
-            StopAllCoroutines();
-            StartCoroutine(ShowSlashRoutine());
+            if (slashCoroutine != null) StopCoroutine(slashCoroutine);
+            slashCoroutine = StartCoroutine(ShowSlashRoutine());
         }
 
         Collider2D[] hitEnemies = Physics2D.OverlapCircleAll(attackPoint.position, attackRange, enemyLayers);
 
-        // Prevent multiple pogo bounces or multiple shakes if a single swing hits multiple enemies
         bool hasBounced = false;
         bool hasHitAnyEnemy = false;
 
@@ -108,7 +109,6 @@ public class PlayerAttack : MonoBehaviour
                 {
                     rigidBody.linearVelocity = new Vector2(rigidBody.linearVelocity.x, pogoBounceForce);
 
-                    // Push floating enemies downward so they don't collide into the player mid-bounce
                     Rigidbody2D enemyRb = enemyCollider.GetComponent<Rigidbody2D>();
                     if (enemyRb != null && enemyRb.gravityScale == 0f)
                     {
@@ -120,15 +120,14 @@ public class PlayerAttack : MonoBehaviour
             }
         }
 
-        // Trigger Hollow Knight-style 2-frame hitstop and noticeable screen shake on impact
         if (hasHitAnyEnemy)
         {
+            RuntimeManager.PlayOneShot(enemyHit);
             if (Hitstop.Instance != null) Hitstop.Instance.Freeze(0.035f);
             if (CameraFollow.Instance != null) CameraFollow.Instance.Shake(0.12f, 0.2f);
         }
     }
 
-    // Locks the slash direction and smoothly tapers + fades it out over slashDisplayTime
     private IEnumerator ShowSlashRoutine()
     {
         isSwinging = true;
@@ -142,7 +141,6 @@ public class PlayerAttack : MonoBehaviour
             elapsed += Time.deltaTime;
             float t = elapsed / slashDisplayTime;
 
-            // Taper thickness slightly as the swing finishes
             slashVisual.transform.localScale = new Vector3(
                 baseSlashScale.x,
                 Mathf.Lerp(baseSlashScale.y, 0.02f, t),
@@ -157,7 +155,6 @@ public class PlayerAttack : MonoBehaviour
             yield return null;
         }
 
-        // Reset scale and alpha for the next swing
         slashVisual.transform.localScale = baseSlashScale;
         if (slashRenderer != null)
         {

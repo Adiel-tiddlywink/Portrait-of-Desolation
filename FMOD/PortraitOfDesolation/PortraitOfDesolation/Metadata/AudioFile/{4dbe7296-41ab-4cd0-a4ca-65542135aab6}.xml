@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<objects serializationModel="Studio.02.04.00">
+	<object class="AudioFile" id="{4dbe7296-41ab-4cd0-a4ca-65542135aab6}">
+		<property name="assetPath">
+			<value>sword_swing.wav</value>
+		</property>
+		<property name="frequencyInKHz">
+			<value>44.100000000000001</value>
+		</property>
+		<property name="channelCount">
+			<value>2</value>
+		</property>
+		<property name="length">
+			<value>0.10417233560090702</value>
+		</property>
+		<property name="embeddedMetadataTagsHash">
+			<value>2456728926</value>
+		</property>
+		<relationship name="masterAssetFolder">
+			<destination>{6af21a9c-71a9-47ef-91d5-20ceaf5f5149}</destination>
+		</relationship>
+		<relationship name="metadataTags">
+			<destination>{115bdd76-7330-49f4-9169-73c420ef317b}</destination>
+		</relationship>
+	</object>
+	<object class="MetadataTags" id="{115bdd76-7330-49f4-9169-73c420ef317b}">
+		<relationship name="assetMarkers">
+			<destination>{bd024118-ff17-4f5d-8143-592d8f04f124}</destination>
+		</relationship>
+	</object>
+	<object class="AssetMarker" id="{bd024118-ff17-4f5d-8143-592d8f04f124}">
+		<property name="name">
+			<value>Tempo: 120.0</value>
+		</property>
+	</object>
+</objects>

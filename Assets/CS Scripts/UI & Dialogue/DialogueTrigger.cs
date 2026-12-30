@@ -3,9 +3,17 @@ using UnityEngine;
 
 public class DialogueTrigger : MonoBehaviour
 {
+    [Header("Speaker & Voice")]
+    public bool isPlayerThought;
+    public string speakerName;
+    public EventReference voice; // falls back to playerVoice or default blip if left empty
+
+    [Header("Dialogue Lines")]
     [TextArea] public string[] lines;
-    public EventReference voice; // falls back to default blip if left empty
+
+    [Header("Trigger Behavior")]
     public bool startAutomatically;
+    public bool playOnce = true;
 
     bool playerInRange;
     bool hasTalked;
@@ -14,10 +22,13 @@ public class DialogueTrigger : MonoBehaviour
     {
         if (PauseMenu.IsGamePaused) return;
 
-        if (playerInRange && !startAutomatically && !DialogueManager.IsTalking && Input.GetKeyDown(KeyCode.UpArrow)) Talk();
+        if (playerInRange && !startAutomatically && !DialogueManager.IsTalking && Input.GetKeyDown(KeyCode.UpArrow))
+        {
+            Talk();
+        }
     }
 
-    void Talk()
+    public void Talk()
     {
         if (DialogueManager.Instance == null)
         {
@@ -25,8 +36,10 @@ public class DialogueTrigger : MonoBehaviour
             return;
         }
 
-        if (voice.IsNull) DialogueManager.Instance.Say(lines);
-        else DialogueManager.Instance.Say(voice, lines);
+        if (isPlayerThought)
+            DialogueManager.Instance.SayAsPlayer(lines);
+        else
+            DialogueManager.Instance.Say(voice, lines, speakerName);
     }
 
     void OnTriggerEnter2D(Collider2D other)
@@ -34,7 +47,7 @@ public class DialogueTrigger : MonoBehaviour
         if (!other.CompareTag("Player")) return;
         playerInRange = true;
 
-        if (startAutomatically && !hasTalked)
+        if (startAutomatically && (!playOnce || !hasTalked))
         {
             hasTalked = true;
             Talk();

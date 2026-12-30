@@ -1,19 +1,22 @@
 using System.Collections;
 using UnityEngine;
 using UnityEngine.UI;
+using FMODUnity;
 
 public class PlayerHealth : MonoBehaviour
 {
-    [Header("Health & Invincibility")]
+    [Header("Health & i-Frames")]
     public int maxHealth = 5;
     public int currentHealth;
     public float invincibilityDuration = 1.2f;
     public float knockbackLockDuration = 0.2f;
 
+    [Header("Audio")]
+    public EventReference hurtSound;
+
     [Header("Death & Respawn")]
-    public Transform respawnPoint; // Falls back to starting position if left empty
-    public GameObject currentRoom; // Assign your starting room (e.g. Room_01) in the Inspector
-    public float respawnDelay = 0.35f;
+    public Transform respawnPoint;
+    public float respawnDelay = 1.0f;
 
     [Header("UI Reference")]
     public Slider healthSlider;
@@ -22,18 +25,17 @@ public class PlayerHealth : MonoBehaviour
     public bool IsKnockedBack { get; private set; }
     public bool IsDead { get; private set; }
 
-    private Rigidbody2D rigidBody;
+    private Rigidbody2D rb;
     private SpriteRenderer spriteRenderer;
-    private Vector3 defaultSpawnPosition;
-    private GameObject respawnRoom;
+    private Vector3 fallbackSpawnPosition;
+    private Coroutine invincibilityCoroutine;
 
-    private void Start()
+    void Start()
     {
         currentHealth = maxHealth;
-        rigidBody = GetComponent<Rigidbody2D>();
+        rb = GetComponent<Rigidbody2D>();
         spriteRenderer = GetComponentInChildren<SpriteRenderer>();
-        defaultSpawnPosition = transform.position;
-        respawnRoom = currentRoom;
+        fallbackSpawnPosition = transform.position;
 
         if (healthSlider != null)
         {
@@ -42,14 +44,19 @@ public class PlayerHealth : MonoBehaviour
         }
     }
 
-    public void TakeDamage(int damage, Vector2 knockbackVelocity, string attackerName = "Enemy", bool ignoreInvincibility = false)
+    public void TakeDamage(int damage, Vector2 knockbackVelocity, string attackerName = "Enemy")
     {
-        if ((!ignoreInvincibility && IsInvincible) || IsDead || currentHealth <= 0) return;
+        if (IsInvincible || IsDead || currentHealth <= 0) return;
 
-        // Kick the player out of dialogue if an enemy hits them mid-conversation
-        if (DialogueManager.IsTalking && DialogueManager.Instance != null)
+        // Close any active dialogue box so the player doesn't get soft-locked
+        if (DialogueManager.Instance != null)
         {
             DialogueManager.Instance.ForceClose();
+        }
+
+        if (!hurtSound.IsNull)
+        {
+            RuntimeManager.PlayOneShot(hurtSound);
         }
 
         currentHealth = Mathf.Clamp(currentHealth - damage, 0, maxHealth);
@@ -60,27 +67,45 @@ public class PlayerHealth : MonoBehaviour
             healthSlider.value = currentHealth;
         }
 
-        // Heavy Hollow Knight-style hitstop and camera shake when taking damage (skip on out-of-bounds respawn)
-        if (!ignoreInvincibility)
-        {
-            if (Hitstop.Instance != null) Hitstop.Instance.Freeze(0.08f);
-            if (CameraFollow.Instance != null) CameraFollow.Instance.Shake(0.25f, 0.35f);
-        }
-
         if (currentHealth <= 0)
         {
-            StopAllCoroutines(); // Cancel any active blink/knockback coroutines immediately
             StartCoroutine(DeathAndRespawnRoutine());
             return;
         }
 
-        if (rigidBody != null)
+        if (rb != null)
         {
-            rigidBody.linearVelocity = knockbackVelocity;
+            rb.linearVelocity = knockbackVelocity;
         }
 
         StartCoroutine(KnockbackRoutine());
-        StartCoroutine(InvincibilityRoutine());
+
+        if (invincibilityCoroutine != null) StopCoroutine(invincibilityCoroutine);
+        invincibilityCoroutine = StartCoroutine(InvincibilityRoutine());
+    }
+
+    // Bypasses invincibility frames for instant hazards like KillFloors
+    public void Die()
+    {
+        if (IsDead) return;
+
+        if (DialogueManager.Instance != null)
+        {
+            DialogueManager.Instance.ForceClose();
+        }
+
+        if (!hurtSound.IsNull)
+        {
+            RuntimeManager.PlayOneShot(hurtSound);
+        }
+
+        currentHealth = 0;
+        if (healthSlider != null)
+        {
+            healthSlider.value = 0;
+        }
+
+        StartCoroutine(DeathAndRespawnRoutine());
     }
 
     private IEnumerator DeathAndRespawnRoutine()
@@ -90,10 +115,15 @@ public class PlayerHealth : MonoBehaviour
         IsKnockedBack = false;
         Debug.Log("Player died! Respawning...");
 
-        if (rigidBody != null)
+        if (SaveManager.Instance != null)
         {
-            rigidBody.linearVelocity = Vector2.zero;
-            rigidBody.simulated = false;
+            SaveManager.Instance.RecordDeath();
+        }
+
+        if (rb != null)
+        {
+            rb.linearVelocity = Vector2.zero;
+            rb.simulated = false;
         }
 
         if (spriteRenderer != null)
@@ -103,29 +133,21 @@ public class PlayerHealth : MonoBehaviour
 
         yield return new WaitForSeconds(respawnDelay);
 
-        // Switch back to the bench's room (or starting room) if the player died in a different room
-        if (respawnRoom != null)
-        {
-            if (currentRoom != null && currentRoom != respawnRoom)
-            {
-                currentRoom.SetActive(false);
-            }
-            respawnRoom.SetActive(true);
-            currentRoom = respawnRoom;
-        }
+        Vector3 targetPos = respawnPoint != null ? respawnPoint.position : fallbackSpawnPosition;
+        transform.position = targetPos;
+        if (rb != null) rb.position = targetPos;
+        Physics2D.SyncTransforms();
 
-        transform.position = respawnPoint != null ? respawnPoint.position : defaultSpawnPosition;
         currentHealth = maxHealth;
-
         if (healthSlider != null)
         {
             healthSlider.value = currentHealth;
         }
 
-        if (rigidBody != null)
+        if (rb != null)
         {
-            rigidBody.simulated = true;
-            rigidBody.linearVelocity = Vector2.zero;
+            rb.simulated = true;
+            rb.linearVelocity = Vector2.zero;
         }
 
         if (spriteRenderer != null)
@@ -134,14 +156,24 @@ public class PlayerHealth : MonoBehaviour
         }
 
         IsDead = false;
-        StartCoroutine(InvincibilityRoutine()); // Brief spawn protection against enemies
+
+        if (invincibilityCoroutine != null) StopCoroutine(invincibilityCoroutine);
+        invincibilityCoroutine = StartCoroutine(InvincibilityRoutine());
     }
 
-    public void SetRespawnPoint(Transform newSpawnPoint, GameObject newRespawnRoom = null)
+    public void SetRespawnPoint(Transform newSpawnPoint)
     {
         respawnPoint = newSpawnPoint;
-        respawnRoom = newRespawnRoom;
-        currentRoom = newRespawnRoom;
+        if (newSpawnPoint != null)
+        {
+            fallbackSpawnPosition = newSpawnPoint.position;
+        }
+    }
+
+    public void SetRespawnPosition(Vector3 newPosition)
+    {
+        respawnPoint = null;
+        fallbackSpawnPosition = newPosition;
     }
 
     private IEnumerator KnockbackRoutine()
@@ -165,7 +197,6 @@ public class PlayerHealth : MonoBehaviour
             elapsed += 0.1f;
         }
 
-        // Guarantee sprite visibility if the loop ends on a hidden blink frame
         if (spriteRenderer != null)
             spriteRenderer.enabled = true;
 

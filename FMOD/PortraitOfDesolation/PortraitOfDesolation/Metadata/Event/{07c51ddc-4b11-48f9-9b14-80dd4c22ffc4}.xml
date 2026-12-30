@@ -98,6 +98,9 @@
 	</object>
 	<object class="MixerBusPanner" id="{7c7ac0c4-9d94-442f-a483-52b035abea47}" />
 	<object class="MultiSound" id="{4709853b-6c60-4e2e-aed2-7028ed1fddd2}">
+		<property name="isAsync">
+			<value>true</value>
+		</property>
 		<property name="length">
 			<value>0.11</value>
 		</property>

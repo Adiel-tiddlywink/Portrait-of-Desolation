@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<objects serializationModel="Studio.02.04.00">
+	<object class="AudioFile" id="{a40624ab-25c6-4f65-a685-46f2d55e69a3}">
+		<property name="assetPath">
+			<value>player_talk3.wav</value>
+		</property>
+		<property name="frequencyInKHz">
+			<value>44.100000000000001</value>
+		</property>
+		<property name="channelCount">
+			<value>1</value>
+		</property>
+		<property name="length">
+			<value>0.17244897959183675</value>
+		</property>
+		<relationship name="masterAssetFolder">
+			<destination>{6af21a9c-71a9-47ef-91d5-20ceaf5f5149}</destination>
+		</relationship>
+	</object>
+</objects>

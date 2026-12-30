@@ -107,7 +107,18 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 242ba8dcab2b9c0bdb3baec2f713477c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Checkpoint
+  roomName: Room_01
   spawnPoint: {fileID: 0}
+  requireUpArrow: 1
+  benchSaveSound:
+    Guid:
+      Data1: 0
+      Data2: 0
+      Data3: 0
+      Data4: 0
+    Path: 
+  savedIndicator: {fileID: 0}
+  indicatorDuration: 1.5
 --- !u!114 &1509268149943676319
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -123,9 +134,9 @@ MonoBehaviour:
   onInteract:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 3783171425013194318}
-        m_TargetAssemblyTypeName: Checkpoint, Assembly-CSharp
-        m_MethodName: ActivateCheckpoint
+      - m_Target: {fileID: 1509268149943676319}
+        m_TargetAssemblyTypeName: Interactable, Assembly-CSharp
+        m_MethodName: Interact
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -135,6 +146,14 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+  oneTimeId: 
+  interactSound:
+    Guid:
+      Data1: 0
+      Data2: 0
+      Data3: 0
+      Data4: 0
+    Path: 
 --- !u!61 &8950596576580725324
 BoxCollider2D:
   m_ObjectHideFlags: 0

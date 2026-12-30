@@ -27,13 +27,41 @@ public class CameraFollow : MonoBehaviour
 
     private void Start()
     {
-        basePosition = transform.position;
+        SnapToTarget();
+    }
+
+    // Instantly moves the camera to the player without smoothing (used during room transitions)
+    public void SnapToTarget()
+    {
+        if (target == null) return;
+
+        velocity = Vector3.zero;
+        basePosition = GetTargetPosition();
+        transform.position = basePosition + shakeOffset;
     }
 
     private void LateUpdate()
     {
         if (target == null) return;
 
+        Vector3 desiredPosition = GetTargetPosition();
+
+        // Uses unscaledDeltaTime so camera smoothing doesn't freeze during hitstop
+        basePosition = Vector3.SmoothDamp(
+            basePosition,
+            desiredPosition,
+            ref velocity,
+            smoothTime,
+            Mathf.Infinity,
+            Time.unscaledDeltaTime
+        );
+
+        transform.position = basePosition + shakeOffset;
+    }
+
+    // Gets the target position with offset and optional room clamping applied
+    private Vector3 GetTargetPosition()
+    {
         Vector3 desiredPosition = target.position + offset;
 
         if (clampToRoomBounds)
@@ -42,9 +70,7 @@ public class CameraFollow : MonoBehaviour
             desiredPosition.y = Mathf.Clamp(desiredPosition.y, minBounds.y, maxBounds.y);
         }
 
-        // Pass Mathf.Infinity and Time.unscaledDeltaTime so SmoothDamp never freezes during Hitstop!
-        basePosition = Vector3.SmoothDamp(basePosition, desiredPosition, ref velocity, smoothTime, Mathf.Infinity, Time.unscaledDeltaTime);
-        transform.position = basePosition + shakeOffset;
+        return desiredPosition;
     }
 
     public void Shake(float duration = 0.15f, float magnitude = 0.35f)
